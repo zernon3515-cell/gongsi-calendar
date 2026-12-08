@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>공시캘린더</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-required">
+    <header class="topbar">
+      <button class="brand" id="brandButton" aria-label="홈으로">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>공시캘린더</span>
+      </button>
+      <nav class="topnav" aria-label="주요 메뉴">
+        <button class="nav-item active" data-view="calendar">캘린더</button>
+        <button class="nav-item" data-view="favorites">즐겨찾기 <span class="nav-count" id="favoriteCount">0</span></button>
+        <button class="nav-item" data-view="study">공부 관리</button>
+        <button class="nav-item" data-view="community">커뮤니티</button>
+        <button class="nav-item" data-view="pastQuestions">기출문제</button>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="searchToggle" aria-label="검색">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+        </button>
+        <div class="account-menu-wrap">
+          <button class="avatar" id="accountButton" aria-label="내 계정">로그인</button>
+          <div class="account-menu" id="accountMenu" hidden>
+            <div class="account-menu-profile">
+              <strong id="accountMenuName">내 계정</strong>
+              <span id="accountMenuInfo">시험 정보</span>
+              <span class="account-premium-badge" id="accountPremiumBadge" hidden>프리미엄 이용 중</span>
+            </div>
+            <button id="editProfileButton">시험 정보 수정</button>
+            <button class="logout-button" id="logoutButton">로그아웃</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <aside class="sidebar">
+        <section class="profile-summary" id="profileSummary">
+          <div class="profile-copy">
+            <span>나의 시험 정보</span>
+            <strong id="profileTitle">시험 유형을 설정해 주세요</strong>
+          </div>
+          <button id="profileEdit" aria-label="시험 정보 수정">설정</button>
+        </section>
+        <div class="search-wrap" id="searchWrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+          <input id="searchInput" type="search" placeholder="시험명 검색" autocomplete="off" />
+        </div>
+
+        <section class="filter-section">
+          <h2>시험 유형</h2>
+          <label class="check-row"><input type="checkbox" name="agency" value="국가직" checked><span class="custom-check"></span><span>국가직</span></label>
+          <label class="check-row"><input type="checkbox" name="agency" value="지방직" checked><span class="custom-check"></span><span>지방직</span></label>
+          <label class="check-row"><input type="checkbox" name="agency" value="자격시험" checked><span class="custom-check"></span><span>자격시험</span></label>
+        </section>
+
+        <section class="filter-section">
+          <h2>시험 단계</h2>
+          <label class="check-row"><input type="checkbox" name="stage" value="원서접수" checked><span class="stage-dot application"></span><span>원서접수</span></label>
+          <label class="check-row"><input type="checkbox" name="stage" value="필기시험" checked><span class="stage-dot written"></span><span>필기시험</span></label>
+          <label class="check-row"><input type="checkbox" name="stage" value="면접시험" checked><span class="stage-dot interview"></span><span>면접시험</span></label>
+          <label class="check-row"><input type="checkbox" name="stage" value="합격발표" checked><span class="stage-dot result"></span><span>합격발표</span></label>
+        </section>
+
+        <section class="data-note">
+          <span class="status-pulse"></span>
+          <div><strong>데이터 등록일</strong><span id="baseDate">2026. 12. 04.</span></div>
+        </section>
+      </aside>
+
+      <section class="content">
+        <div class="calendar-header">
+          <div>
+            <p class="eyebrow">시험 일정 캘린더</p>
+            <div class="month-title-row">
+              <h1 id="monthTitle">2027년 1월</h1>
+              <span class="month-profile-badge" id="monthProfileBadge">전체 일정</span>
+              <div class="month-controls">
+                <button class="month-button" id="prevMonth" aria-label="이전 달">
+                  <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg>
+                </button>
+                <button class="month-button" id="nextMonth" aria-label="다음 달">
+                  <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg>
+                </button>
+                <button class="today-task-add-button" id="addTodayTaskButton" aria-label="오늘 할 일 추가">
+                  <span class="today-task-label">오늘 할 일 추가</span>
+                  <span class="today-task-label-compact">＋ 할 일</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="calendar-header-actions">
+            <button class="today-button" id="todayButton">오늘</button>
+          </div>
+        </div>
+
+        <div class="main-grid">
+          <div class="calendar-card">
+            <div class="weekday-row">
+              <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+
+          <aside class="upcoming-card">
+            <div class="upcoming-head">
+              <h2>다가오는 일정</h2>
+              <button id="upcomingMore">전체보기</button>
+            </div>
+            <div id="upcomingList" class="upcoming-list"></div>
+          </aside>
+        </div>
+
+        <div class="community-view" id="communityView" hidden>
+          <div class="community-header">
+            <div>
+              <p class="eyebrow">수험생 대화 공간</p>
+              <h1>공시 커뮤니티</h1>
+            </div>
+            <button class="community-write" id="communityWrite">글쓰기</button>
+          </div>
+          <div class="community-layout">
+            <aside class="community-categories">
+              <h2>대화 주제</h2>
+              <button class="community-category active" data-category="전체">전체</button>
+              <button class="community-category" data-category="스터디메이트 찾기">스터디메이트 찾기</button>
+              <button class="community-category" data-category="노베이스 공부법">노베이스 공부법</button>
+              <button class="community-category" data-category="과목별 공부">과목별 공부</button>
+              <button class="community-category" data-category="합격 후기">합격 후기</button>
+              <button class="community-category" data-category="시험 질문">시험 질문</button>
+              <button class="community-category" data-category="자유수다">자유수다</button>
+            </aside>
+            <div class="community-feed-wrap">
+              <article class="community-notice" id="communityNotice">
+                <div class="notice-content">
+                  <div class="notice-heading">
+                    <span class="notice-label">중요 공지</span>
+                    <span class="notice-year">2027 시험 안내</span>
+                  </div>
+                  <h2>2027년 필기과목 개편 안내</h2>
+                  <div class="notice-points">
+                    <div class="notice-point">
+                      <span class="notice-icon">01</span>
+                      <p><strong>한국사 대체</strong><span>필기시험 한국사 대신 한능검 3급 이상이 필요합니다. 성적 인정 기준일은 시험별 공고를 확인하세요.</span></p>
+                    </div>
+                    <div class="notice-point">
+                      <span class="notice-icon">02</span>
+                      <p><strong>과목 및 문항 변경</strong><span>시험 과목은 5과목에서 4과목(국어·영어·전문과목 2과목)으로 줄고, 과목당 문항은 25문항으로 변경됩니다.</span></p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <div class="community-tools">
+                <input id="communitySearch" type="search" placeholder="게시글, 닉네임 검색">
+                <select id="communitySort" aria-label="게시글 정렬">
+                  <option value="latest">최신순</option>
+                  <option value="popular">인기순</option>
+                </select>
+              </div>
+              <p class="community-storage-note">현재 게시글과 커뮤니티 활동은 이 브라우저에만 저장됩니다.</p>
+              <div class="community-feed" id="communityFeed"></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="study-view" id="studyView" hidden>
+          <div class="study-header">
+            <div>
+              <p class="eyebrow">나의 공부 기록</p>
+              <h1>공부 관리</h1>
+            </div>
+          </div>
+
+          <section class="study-card">
+            <div class="study-section-heading">
+              <div>
+                <h2>이번 주 공부 리포트</h2>
+                <p id="studyWeekLabel"></p>
+              </div>
+            </div>
+            <div class="study-stats" id="studyStats"></div>
+            <div class="study-week-grid" id="studyWeekGrid"></div>
+            <div class="study-rating-summary" id="studyRatingSummary"></div>
+          </section>
+
+          <section class="study-card">
+            <div class="study-section-heading">
+              <div>
+                <h2>복습 모아보기</h2>
+                <p>만족도 ‘최하’·‘하’로 표시한 완료 항목이에요.</p>
+              </div>
+              <span class="study-review-count" id="studyReviewCount">0개</span>
+            </div>
+            <ul class="study-review-list" id="studyReviewList"></ul>
+            <p class="study-empty" id="studyReviewEmpty" hidden>복습이 필요한 항목이 없습니다.</p>
+          </section>
+
+          <section class="study-card study-backup-card">
+            <div class="study-section-heading">
+              <div>
+                <h2>체크리스트 백업</h2>
+                <p>현재 계정의 날짜별 공부 계획을 파일로 저장하거나 복원합니다.</p>
+              </div>
+            </div>
+            <div class="study-backup-actions">
+              <button type="button" class="study-secondary-button" id="studyBackupExport">백업 파일 저장</button>
+              <button type="button" class="study-primary-button" id="studyBackupImport">백업 파일 복원</button>
+              <input id="studyBackupFile" type="file" accept=".json,application/json" hidden>
+            </div>
+            <p class="study-backup-note">복원하면 현재 계정의 체크리스트가 백업 내용으로 교체됩니다. 실행 전에 확인 메시지가 표시됩니다.</p>
+            <p class="study-status" id="studyBackupStatus" role="status" aria-live="polite"></p>
+          </section>
+        </section>
+
+        <section class="past-questions-view" id="pastQuestionsView" hidden>
+          <div class="past-questions-header">
+            <div>
+              <p class="eyebrow">무료 문제 풀이 · 프리미엄 심층 해설</p>
+              <h1>기출문제</h1>
+              <p>기본 문제와 해설은 무료로, 선택지별 분석과 개념 정리는 프리미엄으로 제공하는 구성입니다.</p>
+            </div>
+          </div>
+          <div class="past-questions-notice">
+            <strong>화면 미리보기</strong>
+            <span>아래 문항은 기능 확인을 위한 예시이며 실제 기출문제가 아닙니다.</span>
+          </div>
+          <div class="past-questions-toolbar">
+            <label class="past-filter-label">시험
+              <select id="pastExamFilter" aria-label="시험 선택">
+                <option value="전체">전체 시험</option>
+                <option value="국가직 9급">국가직 9급</option>
+                <option value="지방직 9급">지방직 9급</option>
+              </select>
+            </label>
+            <label class="past-filter-label">과목
+              <select id="pastSubjectFilter" aria-label="과목 선택">
+                <option value="전체">전체 과목</option>
+                <option value="행정법">행정법</option>
+                <option value="행정학">행정학</option>
+                <option value="국어">국어</option>
+              </select>
+            </label>
+            <input id="pastQuestionSearch" type="search" placeholder="문제 또는 과목 검색" aria-label="기출문제 검색">
+          </div>
+          <div class="past-questions-list" id="pastQuestionsList"></div>
+          <section class="past-premium-promo">
+            <div>
+              <span class="premium-label">PREMIUM</span>
+              <h2>정답을 넘어, 왜 틀렸는지까지</h2>
+              <p>선택지별 오답 분석, 관련 개념·법령 연결, 유사 문제 추천을 프리미엄 해설로 제공할 예정입니다.</p>
+            </div>
+            <button type="button" class="premium-start-button" id="premiumOpenCheckout">프리미엄 시작하기</button>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <article class="event-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
+        <div id="modalContent"></div>
+      </article>
+    </div>
+
+    <div class="modal-backdrop" id="premiumCheckoutBackdrop" hidden>
+      <section class="premium-checkout-modal" role="dialog" aria-modal="true" aria-labelledby="premiumCheckoutTitle">
+        <button type="button" class="modal-close" id="premiumCheckoutClose" aria-label="닫기">×</button>
+        <span class="premium-label">PREMIUM</span>
+        <h2 id="premiumCheckoutTitle">프리미엄 구독</h2>
+        <p class="premium-checkout-lead">심층 해설과 오답 분석으로 더 깊이 공부해 보세요.</p>
+        <fieldset class="premium-plan-options">
+          <legend>구독 기간 선택</legend>
+          <label class="premium-plan-option">
+            <input type="radio" name="premiumPlan" value="monthly" checked>
+            <span><strong>월간 구독</strong><b>5,000원 <small>/ 월</small></b></span>
+          </label>
+          <label class="premium-plan-option">
+            <input type="radio" name="premiumPlan" value="annual">
+            <span><strong>연간 구독</strong><b>170,000원 <small>/ 년</small></b></span>
+          </label>
+        </fieldset>
+        <fieldset class="premium-payment-options">
+          <legend>결제수단 선택</legend>
+          <div class="premium-payment-methods">
+            <button type="button" class="premium-payment-method selected" data-payment-method="카카오페이" aria-pressed="true">
+              <svg class="payment-brand-icon kakao-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8"/><path d="M16 7.5c-5.1 0-9.2 3.2-9.2 7.2 0 2.5 1.8 4.7 4.5 6l-.9 3.5 4.1-2.7h1.5c5.1 0 9.2-3.1 9.2-6.9s-4.1-7.1-9.2-7.1Z"/></svg>
+              <span>카카오페이</span>
+            </button>
+            <button type="button" class="premium-payment-method" data-payment-method="애플페이" aria-pressed="false">
+              <svg class="payment-brand-icon apple-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8"/><rect x="7" y="10" width="18" height="12" rx="2"/><path d="M7 14h18m-14 4h4"/></svg>
+              <span>애플페이</span>
+            </button>
+            <button type="button" class="premium-payment-method" data-payment-method="네이버페이" aria-pressed="false">
+              <svg class="payment-brand-icon naver-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8"/><rect x="7" y="9" width="18" height="14" rx="2"/><path d="M7 14h18m-14 5h4"/></svg>
+              <span>네이버페이</span>
+            </button>
+            <button type="button" class="premium-payment-method" data-payment-method="토스" aria-pressed="false">
+              <svg class="payment-brand-icon toss-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8"/><path d="M16 6.5 24 10v5.5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V10l8-3.5Z"/><path d="m12.5 15.8 2.3 2.3 4.8-5"/></svg>
+              <span>토스</span>
+            </button>
+          </div>
+        </fieldset>
+        <div class="premium-checkout-total"><span id="premiumCheckoutSummary">월간 구독 · 카카오페이</span><strong id="premiumCheckoutPrice">5,000원</strong></div>
+        <p class="premium-demo-notice">데모 결제 화면입니다. 실제 결제 승인이나 청구는 발생하지 않습니다.</p>
+        <p class="premium-checkout-status" id="premiumCheckoutStatus" role="status" aria-live="polite"></p>
+        <button type="button" class="premium-checkout-submit" id="premiumCheckoutPay">데모 결제 진행</button>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="plannerBackdrop" hidden>
+      <section class="planner-modal" role="dialog" aria-modal="true" aria-labelledby="plannerTitle">
+        <button class="modal-close" id="plannerClose" aria-label="닫기">×</button>
+        <p class="eyebrow">날짜별 공부 계획</p>
+        <h2 id="plannerTitle"></h2>
+        <p class="planner-progress" id="plannerProgress"></p>
+        <form id="plannerForm" class="planner-form">
+          <input name="task" type="text" maxlength="100" placeholder="예: 행정법 기출 30문제 풀기" required>
+          <div class="planner-time-fields">
+            <label>시작 시간<input name="startTime" type="time" step="60"></label>
+            <label>종료 시간<input name="endTime" type="time" step="60"></label>
+          </div>
+          <button type="submit">추가</button>
+        </form>
+        <p class="planner-form-error" id="plannerFormError" role="alert"></p>
+        <p class="planner-empty" id="plannerEmpty" hidden>이 날짜에 등록된 공부 계획이 없습니다.</p>
+        <ul class="planner-task-list" id="plannerTaskList"></ul>
+        <p class="planner-storage-note">자동 저장됩니다. 같은 브라우저에서 다시 접속해도 기록이 유지됩니다. 다른 기기에서는 백업 파일을 이용해 주세요.</p>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="authBackdrop">
+      <div class="auth-gate-brand" id="authGateBrand">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>공시캘린더</span>
+      </div>
+      <article class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="modal-close" id="authClose" aria-label="닫기">×</button>
+        <div class="auth-tabs">
+          <button class="active" data-auth-tab="login">로그인</button>
+          <button data-auth-tab="signup">회원가입</button>
+        </div>
+        <div id="authContent"></div>
+      </article>
+    </div>
+
+    <div class="modal-backdrop" id="postBackdrop" hidden>
+      <article class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+        <button class="modal-close" id="postClose" aria-label="닫기">×</button>
+        <h2 id="postTitle">커뮤니티 글쓰기</h2>
+        <p class="auth-lead">스터디메이트나 공부 방법을 자유롭게 공유하세요.</p>
+        <form id="postForm" class="auth-form">
+          <label>주제
+            <select name="category" required>
+              <option>스터디메이트 찾기</option>
+              <option>노베이스 공부법</option>
+              <option>과목별 공부</option>
+              <option>합격 후기</option>
+              <option>시험 질문</option>
+              <option>자유수다</option>
+            </select>
+          </label>
+          <label>제목<input name="title" type="text" maxlength="80" placeholder="제목을 입력하세요" required></label>
+          <label>내용<textarea name="body" maxlength="1000" rows="5" placeholder="질문이나 정보를 자세히 적어주세요" required></textarea></label>
+          <button type="submit" class="auth-submit">게시하기</button>
+        </form>
+      </article>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
